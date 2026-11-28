@@ -4,4 +4,4 @@ This project aims to describe, in RDF, the different kinds of data used to study
 
 ## Status
 
-Uder development.
+Under development.
