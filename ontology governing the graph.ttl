@@ -1,0 +1,349 @@
+@prefix : <http://actris-ubb.ro/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:Day a owl:Class;
+    rdfs:label "Day for which answers were generated".
+:Answer a owl:Class;
+    rdfs:label "Generated air quality answer".
+:Interval a owl:Class;
+    rdfs:label "Time interval covered by the answer".
+:Localization a owl:Class;
+    rdfs:label "Located entity".
+:Point a owl:Class;
+    rdfs:label "Monitored location";
+    rdfs:subClassOf :Localization.
+:Question a owl:Class;
+    rdfs:label "Air quality question".
+:Values a owl:Class;
+    rdfs:label "Reported values".
+:Instrument a owl:Class;
+    rdfs:label "Monitoring instrument";
+    rdfs:subClassOf :Localization.
+
+:SourceContribution a owl:Class;
+    rdfs:label "Estimated contribution from a source region or sector".
+:AerosolTypeFraction a owl:Class;
+    rdfs:label "Aerosol type and its fraction in a layer".
+:AerosolLayer a owl:Class;
+    rdfs:label "Vertical aerosol layer".
+:DecisionThreshold a owl:Class;
+    rdfs:label "Threshold underlying an action recommendation".
+
+
+:Q1 a :Question;
+    rdfs:label "where does the aerosol come from?".
+
+:Q2 a :Question;
+    rdfs:label "how does it evolve?".
+
+:Q3 a :Question;
+    rdfs:label "what kind of aerosol is it and where?".
+
+:Q4 a :Question;
+    rdfs:label "at what heights are the aerosol layers and do they affect ground level?".
+
+:Q5 a :Question;
+    rdfs:label "should we act, monitor or take no action?".
+
+:Q6 a :Question;
+    rdfs:label "how dangerous is the air pollution?".
+
+
+:timestamp a owl:DatatypeProperty;
+    rdfs:label "Day record timestamp";
+    rdfs:domain :Day;
+    rdfs:range xsd:dateTime.
+
+:generatedAnswer a owl:ObjectProperty;
+    rdfs:label "has generated answer";
+    rdfs:domain :Day;
+    rdfs:range :Answer.
+
+:runId a owl:DatatypeProperty;
+    rdfs:label "Run identifier";
+    rdfs:domain :Day.
+
+
+:atTime a owl:ObjectProperty;
+    rdfs:label "covers time interval";
+    rdfs:domain :Answer;
+    rdfs:range :Interval.
+
+:forPoint a owl:ObjectProperty;
+    rdfs:label "concerns monitoring location";
+    rdfs:domain :Answer;
+    rdfs:range :Point.
+
+:forQuestion a owl:ObjectProperty;
+    rdfs:label "answers question";
+    rdfs:domain :Answer;
+    rdfs:range :Question.
+
+:status a owl:DatatypeProperty;
+    rdfs:label "Answer status";
+    rdfs:domain :Answer.
+
+:confidenceLevel a owl:DatatypeProperty;
+    rdfs:label "Answer confidence level";
+    rdfs:domain :Answer.
+
+:mainAnswer a owl:ObjectProperty;
+    rdfs:label "has main answer values";
+    rdfs:domain :Answer;
+    rdfs:range :Values.
+
+:eaqiVersion a owl:DatatypeProperty;
+    rdfs:label "Version of the European Air Quality Index";
+    rdfs:domain :Answer.
+
+:derivedFrom a owl:ObjectProperty;
+    rdfs:label "was derived from answer";
+    rdfs:domain :Answer;
+    rdfs:range :Answer.
+
+
+:start a owl:DatatypeProperty;
+    rdfs:label "Interval start time of the day";
+    rdfs:domain :Interval;
+    rdfs:range xsd:time.
+
+:end a owl:DatatypeProperty;
+    rdfs:label "Interval end time of the day";
+    rdfs:domain :Interval;
+    rdfs:range xsd:time.
+
+:startDateTime a owl:DatatypeProperty;
+    rdfs:label "Validity interval start in UTC";
+    rdfs:domain :Interval;
+    rdfs:range xsd:dateTime.
+
+:endDateTime a owl:DatatypeProperty;
+    rdfs:label "Validity interval end in UTC";
+    rdfs:domain :Interval;
+    rdfs:range xsd:dateTime.
+
+
+:lat a owl:DatatypeProperty;
+    rdfs:label "Latitude";
+    rdfs:domain :Localization.
+
+:long a owl:DatatypeProperty;
+    rdfs:label "Longitude";
+    rdfs:domain :Localization.
+
+:elevation a owl:DatatypeProperty;
+    rdfs:label "Elevation";
+    rdfs:domain :Localization.
+
+:source a owl:DatatypeProperty;
+    rdfs:label "Measurement source";
+    rdfs:domain :Localization.
+
+:atPoint a owl:ObjectProperty;
+    rdfs:label "is located at monitoring point";
+    rdfs:domain :Instrument;
+    rdfs:range :Point.
+
+
+:hasValue a owl:DatatypeProperty;
+    rdfs:label "reports value";
+    rdfs:domain :Values;
+    rdfs:range xsd:decimal.
+
+:hasPollutant a owl:DatatypeProperty;
+    rdfs:label "identifies pollutant";
+    rdfs:domain :Values.
+
+:unit a owl:DatatypeProperty;
+    rdfs:label "Unit of the pollutant concentration";
+    rdfs:domain :Values.
+
+
+:hasSourceContribution a owl:ObjectProperty;
+    rdfs:label "Source";
+    rdfs:domain :Values;
+    rdfs:range :SourceContribution.
+
+:sourceName a owl:DatatypeProperty;
+    rdfs:label "Source name";
+    rdfs:domain :SourceContribution.
+
+:sourceKind a owl:DatatypeProperty;
+    rdfs:label "Source kind";
+    rdfs:domain :SourceContribution.
+
+:sourceShare a owl:DatatypeProperty;
+    rdfs:label "Share";
+    rdfs:domain :SourceContribution;
+    rdfs:range xsd:decimal.
+
+:directionDegrees a owl:DatatypeProperty;
+    rdfs:label "Direction (°)";
+    rdfs:domain :SourceContribution;
+    rdfs:range xsd:decimal.
+
+:releaseLayer a owl:DatatypeProperty;
+    rdfs:label "Release layer";
+    rdfs:domain :SourceContribution.
+
+:attributionLayer a owl:DatatypeProperty;
+    rdfs:label "Height band";
+    rdfs:domain :SourceContribution.
+
+:weightingKind a owl:DatatypeProperty;
+    rdfs:label "Weighting";
+    rdfs:domain :SourceContribution.
+
+:pollutionTrend a owl:DatatypeProperty;
+    rdfs:label "Day-to-day pollution trend";
+    rdfs:domain :Values;
+    rdfs:range [ a rdfs:Datatype; owl:oneOf ( "up" "steady" "down" ) ].
+
+:episodeTransition a owl:DatatypeProperty;
+    rdfs:label "Pollution episode transition";
+    rdfs:domain :Values;
+    rdfs:range [ a rdfs:Datatype; owl:oneOf ( "start" "end" "none" ) ].
+
+:surfaceTrend a owl:DatatypeProperty;
+    rdfs:label "Surface aerosol trend";
+    rdfs:domain :Values;
+    rdfs:range [ a rdfs:Datatype; owl:oneOf ( "up" "steady" "down" ) ].
+
+:columnTrend a owl:DatatypeProperty;
+    rdfs:label "Column aerosol trend";
+    rdfs:domain :Values;
+    rdfs:range [ a rdfs:Datatype; owl:oneOf ( "up" "steady" "down" ) ].
+
+:scope a owl:DatatypeProperty;
+    rdfs:label "Point or city scope of a Q2 forecast or Q5 decision";
+    rdfs:domain :Values;
+    rdfs:range [ a rdfs:Datatype; owl:oneOf ( "point" "city" ) ].
+
+:hasAerosolType a owl:ObjectProperty;
+    rdfs:label "has aerosol type fraction";
+    rdfs:domain :Values;
+    rdfs:range :AerosolTypeFraction.
+
+:aerosolType a owl:DatatypeProperty;
+    rdfs:label "Name of the aerosol type";
+    rdfs:domain :AerosolTypeFraction.
+
+:aerosolLayerScope a owl:DatatypeProperty;
+    rdfs:label "Surface, aloft or column scope";
+    rdfs:domain :AerosolTypeFraction.
+
+:typeFraction a owl:DatatypeProperty;
+    rdfs:label "Fraction assigned to the aerosol type";
+    rdfs:domain :AerosolTypeFraction;
+    rdfs:range xsd:decimal.
+
+:fineModeFraction a owl:DatatypeProperty;
+    rdfs:label "Fine-mode aerosol fraction";
+    rdfs:domain :Values;
+    rdfs:range xsd:decimal.
+
+:pollenPresent a owl:DatatypeProperty;
+    rdfs:label "Pollen presence flag";
+    rdfs:domain :Values;
+    rdfs:range xsd:boolean.
+
+:heightReference a owl:DatatypeProperty;
+    rdfs:label "Height reference, above ground or above sea level";
+    rdfs:domain :Values;
+    rdfs:range [ a rdfs:Datatype; owl:oneOf ( "agl" "asl" ) ].
+
+:mixingHeight a owl:DatatypeProperty;
+    rdfs:label "Mixing height in metres";
+    rdfs:domain :Values;
+    rdfs:range xsd:decimal.
+
+:groundLevelAffected a owl:DatatypeProperty;
+    rdfs:label "Whether aerosol affects ground level";
+    rdfs:domain :Values;
+    rdfs:range xsd:boolean.
+
+:hasLayer a owl:ObjectProperty;
+    rdfs:label "has reported aerosol layer";
+    rdfs:domain :Values;
+    rdfs:range :AerosolLayer.
+
+:layerBase a owl:DatatypeProperty;
+    rdfs:label "Layer base height in metres";
+    rdfs:domain :AerosolLayer;
+    rdfs:range xsd:decimal.
+
+:layerTop a owl:DatatypeProperty;
+    rdfs:label "Layer top height in metres";
+    rdfs:domain :AerosolLayer;
+    rdfs:range xsd:decimal.
+
+:layerTrend a owl:DatatypeProperty;
+    rdfs:label "Vertical motion of an aerosol layer";
+    rdfs:domain :AerosolLayer;
+    rdfs:range [ a rdfs:Datatype; owl:oneOf ( "descending" "steady" "rising" "unknown" ) ].
+
+:layerRelation a owl:DatatypeProperty;
+    rdfs:label "Relation to the mixing layer";
+    rdfs:domain :AerosolLayer.
+
+:layerType a owl:DatatypeProperty;
+    rdfs:label "Reported aerosol layer type";
+    rdfs:domain :AerosolLayer.
+
+:layerEvidence a owl:DatatypeProperty;
+    rdfs:label "Observed or modeled source of the layer estimate";
+    rdfs:domain :AerosolLayer.
+
+:decision a owl:DatatypeProperty;
+    rdfs:label "Action recommendation";
+    rdfs:domain :Values;
+    rdfs:range [ a rdfs:Datatype; owl:oneOf ( "act" "monitor" "none" ) ].
+
+:decisionHorizon a owl:ObjectProperty;
+    rdfs:label "has decision horizon";
+    rdfs:domain :Values;
+    rdfs:range :Interval.
+
+:hasThreshold a owl:ObjectProperty;
+    rdfs:label "has decision threshold";
+    rdfs:domain :Values;
+    rdfs:range :DecisionThreshold.
+
+:thresholdKind a owl:DatatypeProperty;
+    rdfs:label "Kind of threshold";
+    rdfs:domain :DecisionThreshold.
+
+:thresholdPollutant a owl:DatatypeProperty;
+    rdfs:label "Pollutant to which the threshold applies";
+    rdfs:domain :DecisionThreshold.
+
+:thresholdBand a owl:DatatypeProperty;
+    rdfs:label "Air quality band of the threshold";
+    rdfs:domain :DecisionThreshold.
+
+:thresholdValue a owl:DatatypeProperty;
+    rdfs:label "Numerical threshold value";
+    rdfs:domain :DecisionThreshold;
+    rdfs:range xsd:decimal.
+
+:thresholdUnit a owl:DatatypeProperty;
+    rdfs:label "Unit of the threshold value";
+    rdfs:domain :DecisionThreshold.
+
+:thresholdAveraging a owl:DatatypeProperty;
+    rdfs:label "Averaging period of the threshold";
+    rdfs:domain :DecisionThreshold.
+
+:overallBand a owl:DatatypeProperty;
+    rdfs:label "Overall European Air Quality Index band";
+    rdfs:domain :Answer.
+
+:dominantPollutant a owl:DatatypeProperty;
+    rdfs:label "Dominant pollutant reported by the answer";
+    rdfs:domain :Answer.
+
+:eaqiBand a owl:DatatypeProperty;
+    rdfs:label "European Air Quality Index band for the pollutant";
+    rdfs:domain :Values.
